@@ -43,6 +43,10 @@
   fill: var(--color-map-text);
 }
 
+.region.active text {
+  fill: var(--color-map-text-active);
+}
+
 /* INTERACTIVE MAP */
 @media (hover: hover) and (pointer: fine) {
   .region:hover.interactive path {
