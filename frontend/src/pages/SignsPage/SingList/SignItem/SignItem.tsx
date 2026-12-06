@@ -4,6 +4,7 @@ import MediaPlayer from '../../../../components/MediaPlayer/MediaPlayer'
 import { mergeYearToText } from '@src/utils/namesHelpers'
 import { useSign } from '@src/hooks/SignContext/useSign'
 import { renameWordsDuplicates } from '@src/utils/removeDuplicates'
+import { padUniqueSignNumber } from '@src/utils/padUniqueNumber'
 
 interface SignItemProps {
   signSimple: ISignSimple
@@ -13,7 +14,6 @@ function SignItem({ signSimple }: SignItemProps): React.JSX.Element {
   const {openCloseSidePanel} = useSign();
   const {media, words, regions, years, uniqueNumber} = signSimple
 
-  const paddedNumber = (uniqueNumber + "").padStart(4, "0");
   const uniqueWords = renameWordsDuplicates(words).map(w => w.name)
 
   return (
@@ -26,7 +26,7 @@ function SignItem({ signSimple }: SignItemProps): React.JSX.Element {
           <div>LATA: {mergeYearToText(years)}</div>
         </div>
         <div className='detailsEnd'>
-          <div>#{paddedNumber}</div>
+          <div>{padUniqueSignNumber(uniqueNumber)}</div>
           <div className='clickable'>SZCZEGÓŁY &gt;</div>
         </div>
       </div>

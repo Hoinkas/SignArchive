@@ -1,7 +1,7 @@
 .signContainer {
   display: inline-flex;
   border: var(--line-border);
-  height: var(--media-max-height);
+  height: var(--media-height);
   flex-shrink: 0;
   overflow: hidden;
   background-color: var(--color-bg-secondary);
