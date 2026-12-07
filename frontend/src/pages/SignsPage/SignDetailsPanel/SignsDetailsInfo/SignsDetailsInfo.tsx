@@ -28,8 +28,8 @@ function SignDetailsInfo(): React.JSX.Element {
           <MediaPlayer media={media} isDetails/>
         </div>
         <div className="details detailsInfo">
-          <div>OSOBA MIGAJĄCA:</div>
-          <div>ŹRÓDŁO FILMU: </div>
+          <div>OSOBA MIGAJĄCA: {media[0].signingPerson}</div>
+          <div>ŹRÓDŁO FILMU: {media[0].videoSource}</div>
         </div>
       </div>
       <div className='rightSide'>

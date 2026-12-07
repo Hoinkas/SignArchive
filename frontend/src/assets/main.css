@@ -66,6 +66,14 @@ button.secondary {
   background: var(--bg-button-secondary);
 }
 
+/* TODO add global values for disabled button in base.css */
+button:disabled, button[disabled] {
+  cursor: default;
+  
+  color: var(--grey-3);
+  border: var(--border-line)
+}
+
 a {
   text-decoration: underline;
   cursor: pointer;
