@@ -6,10 +6,10 @@
     right: 0;
     margin: auto;
 
-    width: 50vw;
+    width: 40vw;
     max-width: 800px;
     min-width: 360px;
-    height: 50vh;
+    height: 70vh;
     max-height: 600px;
 
     overflow-y: auto;
@@ -31,6 +31,8 @@
     display: flex;
     gap: var(--space-2);
     border-bottom: var(--line-border);
+
+    justify-content: space-between;
 }
 
 .formItem {

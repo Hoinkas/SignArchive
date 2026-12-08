@@ -1,13 +1,14 @@
-import { useMemo, useReducer } from "react"
+import { useMemo, useReducer, useState } from "react"
 import "../WholeForm.css"
-import type { ISign } from "@src/models/sign.model"
+import { emptySign, type ISign } from "@src/models/sign.model"
 import { padUniqueSignNumber } from "@src/utils/padUniqueNumber"
 import { getFormChanges } from "@src/utils/getFormChanges"
+import { signApi } from "@src/services/sign.api"
 
-type FormState = Partial<ISign>;
+type FormState = ISign;
 type Action =
-  | { type: "changeNotes"; value: string; }
-  | { type: "reset"; value: FormState; };
+    | { type: "changeNotes"; value: string; }
+    | { type: "reset"; value: FormState; };
 
 function reducer(state: FormState, action: Action): FormState {
   switch (action.type) {
@@ -21,25 +22,41 @@ function reducer(state: FormState, action: Action): FormState {
 }
 
 interface Props {
-  initialSign?: Partial<ISign>;
-  closeForm: () => void;
-  changeStep: (move: "next" | "previous") => void;
-  saveSign: (updatedValues: Partial<ISign>) => void;
+    signId?: string;
+    initialSign?: ISign;
+    changeStep: (move: "next" | "previous") => void;
+    addSign: (newSign: ISign) => void;
+    saveSign: (updatedValues: Partial<ISign>) => void;
 }
 
 function SignStep(props: Props): React.JSX.Element {
-    const { initialSign = {}, closeForm, changeStep, saveSign } = props;
-    console.log('initial', initialSign)
+    const { signId, initialSign = emptySign, changeStep, addSign, saveSign } = props;
 
+    const [saving, setSaving] = useState<boolean>(false)
     const [sign, dispatch] = useReducer(reducer, initialSign);
-    const uniqueNumber = "1";
+
+    console.log(initialSign)
 
     function resetInputs() {
         dispatch({ type: "reset", value: initialSign });
     }
 
     function saveChanges() {
-        saveSign({ ...sign, uniqueNumber });
+        setSaving(true)
+
+        if (!signId) {
+            signApi.create(sign)
+                .then(data => addSign(data))
+                .catch(err => console.error(err))
+                .finally(() => setSaving(false))
+        } else {
+            const changes = getFormChanges(initialSign, sign);
+
+            signApi.update(signId, changes)
+                .then(_ => saveSign({}))
+                .catch(err => console.error(err))
+                .finally(() => setSaving(false))
+        }
     }
 
     function moveToNextStep() {
@@ -51,18 +68,22 @@ function SignStep(props: Props): React.JSX.Element {
         return Object.keys(changes).length > 0;
     }, [initialSign, sign]);
 
-    const isNextStepAllowed = !!(sign.notes)
+    const isNextStepAllowed = !!(initialSign?.notes)
+
+    const uniqueNumber = useMemo(() => {
+        return sign.uniqueNumber != '' ? padUniqueSignNumber(sign.uniqueNumber) : 'Brak'
+    }, [sign])
 
     return (
         <form method="post">
             <div className="formItems">
                 <label>
-                    Unikalny numer: {padUniqueSignNumber(sign.uniqueNumber ?? uniqueNumber)}
+                    UNIKALNY NUMER: {uniqueNumber}
                 </label>
                 <label>
-                    Notatki:
+                    NOTATKI:
                     <input
-                        value={sign.notes ?? ""}
+                        value={sign?.notes ?? ""}
                         onChange={(event) => dispatch({ type: "changeNotes", value: event.target.value })}
                     />
                 </label>
@@ -78,9 +99,6 @@ function SignStep(props: Props): React.JSX.Element {
                         Zapisz zmiany
                     </button>
                 )}
-                <button type="button" className="secondary" onClick={closeForm}>
-                    Zamknij
-                </button>
                 <button type="button" className="secondary" disabled={!isNextStepAllowed} onClick={moveToNextStep}>
                     Przejdź dalej
                 </button>

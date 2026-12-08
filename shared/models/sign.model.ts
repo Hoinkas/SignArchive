@@ -30,3 +30,15 @@ export const signTemplate: Record<keyof ISign, null> = {
   uniqueNumber: null,
   notes: null
 }
+
+export const emptySign: ISign = {
+  uniqueNumber: '',
+  notes: undefined
+}
+
+export const emptyDetailedSign: ISignDetailed = {
+  ...emptySign,
+  id: '',
+  meanings: [],
+  media: []
+}

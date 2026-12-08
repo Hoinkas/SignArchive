@@ -1,14 +1,18 @@
+import { nanoid } from 'nanoid'
 import { getDb } from '../db/client'
 import {
+  ISign,
   ISignAttached,
   ISignDetailed,
   ISignSimple,
+  signTemplate,
 } from '../models/sign.model'
 import { findMeaningsDetailedBySignId } from './meaning.service'
 import { findMediaBySignId } from './media.service'
 import { listRegionsNamesBySignId } from './region.service'
 import { getStartEndYearBySignId } from './source.service'
 import { listWordsNamesBySignId } from './word.service'
+import { fillMissingValues } from '../utils/fillMissingValues'
 
 // FIND
 function findSignByNumber(signNumber: string): ISignAttached {
@@ -17,6 +21,12 @@ function findSignByNumber(signNumber: string): ISignAttached {
 
 function listAllSigns(): ISignAttached[] {
   return getDb().prepare('SELECT * FROM sign ORDER BY uniqueNumber DESC').all() as ISignAttached[]
+}
+
+ //TODO - when last sign will be deleted it's uniqueNumber will be free to use but should be blocked
+function findLastUniqueNumber(): string | undefined {
+  const row = getDb().prepare('SELECT MAX(uniqueNumber) AS uniqueNumber FROM sign').get() as Record<string, string | undefined>
+  return row.uniqueNumber
 }
 
 // MAP SIMPLE
@@ -54,3 +64,36 @@ export function listAllSignsSimple(): ISignSimple[] {
   
   return result()
 }
+
+// CREATE
+export function createSign(data: ISign): ISignAttached {
+  const lastUsedUniqueNumber = findLastUniqueNumber()
+  const lastLeftUniqueNumber = lastUsedUniqueNumber ? parseInt(lastUsedUniqueNumber) + 1 : 1
+  console.log(lastUsedUniqueNumber, lastLeftUniqueNumber)
+  const sign: ISignAttached = {
+    ...data,
+    id: nanoid(),
+    uniqueNumber: String(lastLeftUniqueNumber),
+  }
+
+  getDb()
+    .prepare(
+      'INSERT INTO sign (id, uniqueNumber, notes) VALUES (@id, @uniqueNumber, @notes)'
+    )
+    .run(fillMissingValues<ISign>(sign, signTemplate))
+
+  return sign
+}
+
+// // UPDATE
+// export function updateSign(signId: string, data: Partial<ISign>): void {
+//   buildUpdateQuery('sign', signId, data as Record<string, unknown>)
+// }
+
+// // DELETE
+// export function deleteSign(signId: string): void {
+//   const sign = findSignById(signId)
+//   if (!sign) return
+//   getDb().prepare('DELETE FROM sign WHERE id = ?').run(signId)
+//   deleteMedia(sign.mediaId)
+// }
