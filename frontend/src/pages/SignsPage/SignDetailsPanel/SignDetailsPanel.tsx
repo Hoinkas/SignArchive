@@ -6,6 +6,7 @@ import { memo, useState } from 'react'
 import YearsDiagram from './YearsDiagram/YearsDiagram'
 import MeaningsContainer from './MeaningsContainer/MeaningsContainer'
 import WholeForm from '../Form/WholeForm'
+import { signApi } from '@src/services/sign.api'
 
 function SignDetailsPanel(): React.JSX.Element {
   const { sign, signLoading, openCloseSidePanel } = useSign()
@@ -16,16 +17,29 @@ function SignDetailsPanel(): React.JSX.Element {
   const paddedNumber = (sign.uniqueNumber + "").padStart(4, "0");
   const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
 
+  function closePanel() {
+    if (!sign) return
+    openCloseSidePanel(sign.uniqueNumber)
+  }
+
+  function deleteSign() {
+    if (!sign) return
+
+    signApi.delete(sign.id)
+      .catch(err => console.error(err))
+      .finally(() => closePanel())
+  }
+
   return (
     <div className="signDetailsContainer">
       <div className='stickyBar'>
         <div className='stickyBarItem'>
-          <div className="clickable" onClick={() => openCloseSidePanel(sign.uniqueNumber)}> &lt; ZAMKNIJ</div>
+          <div className="clickable" onClick={closePanel}> &lt; ZAMKNIJ</div>
           <div>NUMER: #{paddedNumber}</div>
         </div>
         <div className='stickyBarItem'>
           <div className={"formAction"} onClick={() => setIsFormOpen(true)}>EDYTUJ</div>
-          <div className={"formAction"}>USUŃ</div>
+          <div className={"formAction"} onClick={deleteSign}>USUŃ</div>
         </div>
         
       </div>

@@ -33,6 +33,7 @@ export const signController = {
     }
   },
   delete: async (req: Request, res: Response): Promise<void> => {
+    console.log('aaaaaa')
     signService.deleteSign(param(req, 'signId'))
     res.status(204).send()
   }

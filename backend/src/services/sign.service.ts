@@ -93,5 +93,6 @@ export function updateSign(signId: string, data: Partial<ISign>): void {
 
 // DELETE
 export function deleteSign(signId: string): void {
+  console.log(signId)
   getDb().prepare('DELETE FROM sign WHERE id = ?').run(signId)
 }
