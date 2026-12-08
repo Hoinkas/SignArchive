@@ -17,8 +17,15 @@ function SignDetailsPanel(): React.JSX.Element {
   return (
     <div className="signDetailsContainer">
       <div className='stickyBar'>
-        <div className="clickable" onClick={() => openCloseSidePanel(sign.uniqueNumber)}> &lt; ZAMKNIJ</div>
-        <div>NUMER: #{paddedNumber}</div>
+        <div className='stickyBarItem'>
+          <div className="clickable" onClick={() => openCloseSidePanel(sign.uniqueNumber)}> &lt; ZAMKNIJ</div>
+          <div>NUMER: #{paddedNumber}</div>
+        </div>
+        <div className='stickyBarItem'>
+          <div>EDYTUJ</div>
+          <div>USUŃ</div>
+        </div>
+        
       </div>
       <div className="signDetails">
         <SignDetailsInfo/>
