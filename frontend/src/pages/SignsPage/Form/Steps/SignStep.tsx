@@ -35,14 +35,14 @@ function SignStep(props: Props): React.JSX.Element {
     const [saving, setSaving] = useState<boolean>(false)
     const [sign, dispatch] = useReducer(reducer, initialSign);
 
-    console.log(initialSign)
-
     function resetInputs() {
         dispatch({ type: "reset", value: initialSign });
     }
 
     function saveChanges() {
         setSaving(true)
+
+        console.log(signId)
 
         if (!signId) {
             signApi.create(sign)
@@ -52,8 +52,9 @@ function SignStep(props: Props): React.JSX.Element {
         } else {
             const changes = getFormChanges(initialSign, sign);
 
+            console.log('signId', signId)
             signApi.update(signId, changes)
-                .then(_ => saveSign({}))
+                .then(_ => saveSign({...sign, ...changes}))
                 .catch(err => console.error(err))
                 .finally(() => setSaving(false))
         }

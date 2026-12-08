@@ -2,9 +2,10 @@ import Loader from '@src/components/Loader/Loader'
 import './SignDetailsPanel.css'
 import SignDetailsInfo from './SignsDetailsInfo/SignsDetailsInfo'
 import { useSign } from '@src/hooks/SignContext/useSign'
-import { memo } from 'react'
+import { memo, useState } from 'react'
 import YearsDiagram from './YearsDiagram/YearsDiagram'
 import MeaningsContainer from './MeaningsContainer/MeaningsContainer'
+import WholeForm from '../Form/WholeForm'
 
 function SignDetailsPanel(): React.JSX.Element {
   const { sign, signLoading, openCloseSidePanel } = useSign()
@@ -13,6 +14,7 @@ function SignDetailsPanel(): React.JSX.Element {
   if (signLoading) return <Loader/>
 
   const paddedNumber = (sign.uniqueNumber + "").padStart(4, "0");
+  const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
 
   return (
     <div className="signDetailsContainer">
@@ -22,8 +24,8 @@ function SignDetailsPanel(): React.JSX.Element {
           <div>NUMER: #{paddedNumber}</div>
         </div>
         <div className='stickyBarItem'>
-          <div>EDYTUJ</div>
-          <div>USUŃ</div>
+          <div className={"formAction"} onClick={() => setIsFormOpen(true)}>EDYTUJ</div>
+          <div className={"formAction"}>USUŃ</div>
         </div>
         
       </div>
@@ -32,6 +34,7 @@ function SignDetailsPanel(): React.JSX.Element {
         <YearsDiagram/>
         <MeaningsContainer/>
       </div>
+      {isFormOpen && <WholeForm initialSign={sign} closeForm={() => setIsFormOpen(false)}/>}
     </div>
   )
 }

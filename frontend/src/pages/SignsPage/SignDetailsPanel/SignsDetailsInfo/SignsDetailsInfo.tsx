@@ -9,6 +9,8 @@ import type { IYearStartEnd } from '@src/models/yearStartEnd.model'
 import { removeRegionDuplicates, removeYearsDuplicates, renameWordsDuplicates } from '@src/utils/removeDuplicates'
 import { calculateWordsMapStatistics } from '@src/utils/calculateMapStatistics'
 import PolandMap from '@src/components/PolandMap/PolandMap'
+import { useState } from 'react'
+import type { IMediaAttached } from '@src/models/media.model'
 
 function SignDetailsInfo(): React.JSX.Element {
   const { sign, signLoading } = useSign()
@@ -21,15 +23,21 @@ function SignDetailsInfo(): React.JSX.Element {
   const years: IYearStartEnd[] = removeYearsDuplicates(meanings.flatMap(m => m.sources.flatMap(s => {return {yearStart: s.yearStart, yearEnd: s.yearEnd}})))
   const mapStats = calculateWordsMapStatistics([sign])
 
+  const [currentMediaNum, setCurrentMediaNum] = useState<number>(0)
+
   return (
     <div className='signsDetailsContainer'>
       <div>
+        <div className='mediaSwitcher'>
+          <div>+</div>
+          {media.map((_, k) => <div className={currentMediaNum === k ? 'active' : ''} onClick={() => setCurrentMediaNum(k)}>{k}</div>)}
+        </div>
         <div className='mediaContainer'>
           <MediaPlayer media={media} isDetails/>
         </div>
         <div className="details detailsInfo">
-          <div>OSOBA MIGAJĄCA: {media.length <= 0 ? "-" : media[0].signingPerson}</div>
-          <div>ŹRÓDŁO FILMU: {media.length <= 0 ? "-" : media[0].videoSource}</div>
+          <div>OSOBA MIGAJĄCA: {media[currentMediaNum]?.signingPerson ?? '-'}</div>
+          <div>ŹRÓDŁO FILMU: {media[currentMediaNum]?.videoSource ?? '-'}</div>
         </div>
       </div>
       <div className='rightSide'>

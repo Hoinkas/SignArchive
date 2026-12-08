@@ -39,7 +39,7 @@ function MeaningsContainer(): React.JSX.Element {
 	if (!sign) return <></>
 
 	return (
-		<div>
+		<div style={{height: '100%'}}>
 			<WordsTabs words={words} activeWord={activeWord} setActiveWord={setActiveWord}/>
 			<div className='wordDetails'>
 				{rows.map((r,i) => {

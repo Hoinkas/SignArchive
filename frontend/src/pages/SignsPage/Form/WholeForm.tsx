@@ -22,13 +22,14 @@ function reducer(state: FormState, action: Action): FormState {
 }
 
 interface Props {
+    initialSign?: ISignDetailed
     closeForm: () => void
 }
 
-function WholeForm({ closeForm }: Props): React.JSX.Element {
+function WholeForm({ initialSign = emptyDetailedSign, closeForm }: Props): React.JSX.Element {
     const stepsNames = ['ZNAK', 'FILMY', 'SŁOWA I ZNACZENIA', 'ŹRÓDŁA']
     const [activeStepNum, setActiveStepNum] = useState<number>(0)
-    const [sign, dispatch] = useReducer(reducer, emptyDetailedSign);
+    const [sign, dispatch] = useReducer(reducer, initialSign);
 
     // function saveSign(updatedValues: Partial<ISign>) {
     //     dispatch({ type: "saveSign", value: {...sign, ...updatedValues}})
@@ -52,7 +53,7 @@ function WholeForm({ closeForm }: Props): React.JSX.Element {
     }
     
     const currentStepContainer = useMemo(() => {
-        if (stepsNames[activeStepNum] === 'ZNAK') return <SignStep initialSign={sign} addSign={addSign} saveSign={saveSign} changeStep={changeStep}/>
+        if (stepsNames[activeStepNum] === 'ZNAK') return <SignStep signId={sign.id} initialSign={sign} addSign={addSign} saveSign={saveSign} changeStep={changeStep}/>
         // else if (stepsNames[activeStepNum] === 'FILMY') return <MediaStep media={sign.media} setMedia={setMedia} changeStep={changeStep}/>
     }, [activeStepNum, sign]);
 

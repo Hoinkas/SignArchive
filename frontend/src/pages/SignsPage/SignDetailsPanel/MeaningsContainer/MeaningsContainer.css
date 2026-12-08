@@ -2,4 +2,6 @@
     border-top: var(--line-border-active);
     padding: var(--space-4);
     background-color: var(--color-bg-purple);
+
+    min-height: 100%;
 }

@@ -19,6 +19,23 @@
   }
 }
 
+.mediaSwitcher {
+  display: flex;
+  border-bottom: var(--line-border);
+}
+
+.mediaSwitcher > div {
+  padding: var(--space-1) var(--space-3);
+  border-right: var(--line-border);
+
+  cursor: pointer;
+}
+
+.mediaSwitcher > div.active {
+  background-color: var(--color-bg-purple);
+}
+
+
 .mediaContainer {
   display: flex;
   justify-content: center;

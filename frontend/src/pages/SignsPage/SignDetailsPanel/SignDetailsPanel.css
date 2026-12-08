@@ -67,6 +67,11 @@
   border-right: var(--line-border);
 }
 
+.formAction:hover {
+  background-color: var(--color-bg-purple);
+  cursor: pointer;
+}
+
 .stickyBarItem:last-child {
   border-left: var(--line-border);
 }

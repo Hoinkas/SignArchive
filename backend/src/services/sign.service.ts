@@ -13,6 +13,7 @@ import { listRegionsNamesBySignId } from './region.service'
 import { getStartEndYearBySignId } from './source.service'
 import { listWordsNamesBySignId } from './word.service'
 import { fillMissingValues } from '../utils/fillMissingValues'
+import { buildUpdateQuery } from '../utils/buildUpdateQuery'
 
 // FIND
 function findSignByNumber(signNumber: string): ISignAttached {
@@ -69,7 +70,6 @@ export function listAllSignsSimple(): ISignSimple[] {
 export function createSign(data: ISign): ISignAttached {
   const lastUsedUniqueNumber = findLastUniqueNumber()
   const lastLeftUniqueNumber = lastUsedUniqueNumber ? parseInt(lastUsedUniqueNumber) + 1 : 1
-  console.log(lastUsedUniqueNumber, lastLeftUniqueNumber)
   const sign: ISignAttached = {
     ...data,
     id: nanoid(),
@@ -80,20 +80,18 @@ export function createSign(data: ISign): ISignAttached {
     .prepare(
       'INSERT INTO sign (id, uniqueNumber, notes) VALUES (@id, @uniqueNumber, @notes)'
     )
-    .run(fillMissingValues<ISign>(sign, signTemplate))
+    .run(fillMissingValues<ISign>(sign, signTemplate)) //TODO where is the checker if user prrovided every necessary value
 
   return sign
 }
 
-// // UPDATE
-// export function updateSign(signId: string, data: Partial<ISign>): void {
-//   buildUpdateQuery('sign', signId, data as Record<string, unknown>)
-// }
+// UPDATE
+export function updateSign(signId: string, data: Partial<ISign>): void {
+  console.log(signId, data)
+  buildUpdateQuery('sign', signId, data as Record<string, unknown>)
+}
 
-// // DELETE
-// export function deleteSign(signId: string): void {
-//   const sign = findSignById(signId)
-//   if (!sign) return
-//   getDb().prepare('DELETE FROM sign WHERE id = ?').run(signId)
-//   deleteMedia(sign.mediaId)
-// }
+// DELETE
+export function deleteSign(signId: string): void {
+  getDb().prepare('DELETE FROM sign WHERE id = ?').run(signId)
+}
