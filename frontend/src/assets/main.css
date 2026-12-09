@@ -71,13 +71,33 @@ button:disabled, button[disabled] {
   cursor: default;
   
   color: var(--grey-3);
-  border: var(--border-line)
+  border: var(--line-border);
 }
 
 a {
   text-decoration: underline;
   cursor: pointer;
   color: var(--color-text-link);
+}
+
+.addItemBox {
+  display: inline-flex;
+  background-image: var(--line-dashed-border-grey);
+  justify-content: center;
+  align-items: center;
+  font-size: 64px;
+  color: var(--grey-3);
+
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.addItemBox:hover {
+  background-color: var(--color-bg-secondary);
+  background-image: none;
+  border: var(--line-border);
+
+  color: var(--grey-2);
 }
 
 /* input[type=number]::-webkit-inner-spin-button,

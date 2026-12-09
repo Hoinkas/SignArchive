@@ -1,28 +1,68 @@
-import { useRef, useState, type Dispatch, type SetStateAction } from "react"
+import { useReducer, useRef, useState } from "react"
 import "../WholeForm.css"
-import type { IMedia } from "@src/models/media.model"
+import { emptyMedia, type IMedia, type IMediaAttached, type IMediaToDB } from "@src/models/media.model"
 
-interface Props {
-    media: Partial<IMedia>
-    setMedia: Dispatch<SetStateAction<Partial<IMedia>>>
-    closeForm: () => void
+type FormState = IMediaToDB;
+type Action =
+    | { type: "changeVideoFile"; value: File | undefined; }
+    | { type: "changeThumbnailFile"; value: File | undefined; }
+    | { type: "changeDescription"; value: string; }
+    | { type: "changeSigningPerson"; value: string; }
+    | { type: "changeVideoSource"; value: string; }
+    | { type: "reset"; value: FormState; };
+
+function reducer(state: FormState, action: Action): FormState {
+  switch (action.type) {
+    case "changeVideoFile":
+      return {...state, videoFile: action.value};
+    case "changeThumbnailFile":
+      return {...state, thumbnailFile: action.value};
+    case "changeDescription":
+      return {...state, description: action.value};
+    case "changeSigningPerson":
+      return {...state, signingPerson: action.value};
+    case "changeVideoSource":
+      return {...state, signingPerson: action.value};
+    case "reset":
+      return action.value;
+    default:
+      return state;
+  }
 }
 
-function MediaStepItem({ media, setMedia, closeForm }: Props): React.JSX.Element {
-    const [videoFile, setVideoFile] = useState<File | undefined>(undefined)
-    const [thumbnailFile, setThumbnailFile] = useState<File | undefined>(undefined)
-    const [description, setDescription] = useState<string | undefined>(media?.description)
-    const [signingPerson, setSigningPerson] = useState<string | undefined>(media?.signingPerson)
-    const [videoSource, setVideSource] = useState<string | undefined>(media?.videoSource)
+interface Props {
+    mediaId?: string
+    initialMedia: IMedia
+    addMedia(newMedia: IMediaAttached): void
+}
+
+function MediaStepItem(props: Props): React.JSX.Element {
+    const { mediaId, initialMedia = emptyMedia, addMedia } = props;
+    const [media, dispatch] = useReducer(reducer, initialMedia);
+    const [saving, setSaving] = useState<boolean>(false)
+    const inputRef = useRef<HTMLInputElement>(null)
 
     function resetInputs() {
-        // setVideoFile(media.vide)
-        // setDescription(media.description)
+        dispatch({ type: "reset", value: initialMedia });
     }
 
     function saveChanges() {
-        // if (videoUrl === undefined || description === undefined) return
-        // setMedia({...media, videoUrl, description})
+        setSaving(true)
+
+        if (!mediaId) {
+            mediaApi.create(media)
+                .then(data => addMedia(data))
+                .catch(err => console.error(err))
+                .finally(() => setSaving(false))
+        }
+        // else {
+        //     const changes = getFormChanges(initialSign, sign);
+
+        //     signApi.update(signId, changes)
+        //         .then(() => saveSign({...sign, ...changes}))
+        //         .catch(err => console.error(err))
+        //         .finally(() => setSaving(false))
+        // }
     }
 
     // const wereAnyChangesMade = () => {
@@ -30,75 +70,75 @@ function MediaStepItem({ media, setMedia, closeForm }: Props): React.JSX.Element
     //     return Object.keys(changes).length !== 0
     // }
 
-    const inputRef = useRef<HTMLInputElement>(null)
-
-    const videoFileName = videoFile?.name ?? media?.videoUrl ?? 'Wybierz plik wideo'
-    const thumbnailFileName = thumbnailFile?.name ?? media?.thumbnailUrl ?? 'Wybierz plik miniatury'
-    const hasVideoFile = !!(videoFile)
-    const hasThumbnailFile = !!(thumbnailFile)
+    const hasVideoFile = !!(media.videoFile)
+    const hasThumbnailFile = !!(media.thumbnailFile)
 
     return (
         <form method="post">
             <div className="formItems">
                 <label>
-                    Plik Wideo: 
+                    PLIK WIDEO: 
                     <button
                         type="button"
                         className={`fileInput`}
                         onClick={() => inputRef.current?.click()}
                     >
-                        <span style={{ color: hasVideoFile ? 'inherit' : 'var(--text-muted)' }}>{videoFileName}</span>
+                        <span style={{ color: hasVideoFile ? 'inherit' : 'var(--text-muted)' }}>
+                            {media.videoFile?.name ?? 'Wybierz plik wideo'}
+                        </span>
                     </button>
                     <input
                         ref={inputRef}
                         type="file"
                         accept="video/*,image/*"
                         style={{ display: 'none' }}
-                        onChange={(e) => setVideoFile(e.target.files?.[0] ?? undefined)}
+                        onChange={(event) => dispatch({ type: "changeVideoFile", value: event.target.files?.[0] })}
                     />
                 </label>
                 <label>
-                    Plik miniatury: 
+                    PLIK MINIATURY: 
                     <button
                         type="button"
                         className={`fileInput`}
                         onClick={() => inputRef.current?.click()}
                     >
-                        <span style={{ color: hasThumbnailFile ? 'inherit' : 'var(--text-muted)' }}>{thumbnailFileName}</span>
+                        <span style={{ color: hasThumbnailFile ? 'inherit' : 'var(--text-muted)' }}>
+                            {media.thumbnailFile?.name ?? 'Wybierz plik miniatury'}
+                        </span>
                     </button>
                     <input
                         ref={inputRef}
                         type="file"
                         accept="video/*,image/*"
                         style={{ display: 'none' }}
-                        onChange={(e) => setThumbnailFile(e.target.files?.[0] ?? undefined)}
+                        onChange={(event) => dispatch({ type: "changeThumbnailFile", value: event.target.files?.[0] })}
                     />
                 </label>
                 <label>
-                    Opis filmu: 
+                    OPIS FILMU:
                     <input 
-                        value={description ?? ''}
-                        onChange={e => setDescription(e.target.value)}
+                        value={media.description ?? ''}
+                        onChange={(event) => dispatch({ type: "changeDescription", value: event.target.value })}
                     />
                 </label>
                 <label>
-                    Osoba migająca: 
+                    OSOBA MIGAJĄCA: 
                     <input 
-                        value={signingPerson ?? ''}
-                        onChange={e => setSigningPerson(e.target.value)}
+                        value={media.signingPerson ?? ''}
+                        onChange={(event) => dispatch({ type: "changeSigningPerson", value: event.target.value })}
                     />
                 </label>
                 <label>
-                    Źródło filmu: 
+                    ŹRÓDŁO FILMU: 
                     <input 
-                        value={videoSource ?? ''}
-                        onChange={e => setVideSource(e.target.value)}
+                        value={media.videoSource ?? ''}
+                        onChange={(event) => dispatch({ type: "changeVideoSource", value: event.target.value })}
                     />
                 </label>
             </div>
             <div className="formButtons">
-                <button type="button" className="secondary" onClick={closeForm}>Zamknij</button>
-                <button type="button" className="secondary">Przejdź dalej</button>
+                <button type="button" className="secondary" onClick={resetInputs}>Zresetuj</button>
+                <button type="button" className="secondary">Zapisz</button>
             </div>
         </form>
     )

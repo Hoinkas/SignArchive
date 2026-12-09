@@ -10,13 +10,13 @@ import { signApi } from '@src/services/sign.api'
 
 function SignDetailsPanel(): React.JSX.Element {
   const { sign, signLoading, openCloseSidePanel } = useSign()
+  const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
 
   if (!sign) return <></>
   if (signLoading) return <Loader/>
 
   const paddedNumber = (sign.uniqueNumber + "").padStart(4, "0");
-  const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
-
+  
   function closePanel() {
     if (!sign) return
     openCloseSidePanel(sign.uniqueNumber)

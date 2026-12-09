@@ -55,9 +55,6 @@ pnpm dev:backend
 ### Signs and sign details view (dark theme)
 ![alt text](https://github.com/Hoinkas/SignArchive/blob/main/guidebook/SignArchiveDarkTheme.png?raw=true)
 
-### Signs and sign details view (light theme)
-![alt text](https://github.com/Hoinkas/SignArchive/blob/main/guidebook/SignArchiveLightTheme.png?raw=true)
-
 ## Profile view (dark theme)
 ![alt text](https://github.com/Hoinkas/SignArchive/blob/main/guidebook/SignArchiveProfile.png?raw=true)
 
@@ -70,20 +67,21 @@ For more info look into wiki.
 
 ###  Version 2.0
 - [x] Improved screen responsiveness
+- [x] Creating map showing trends and regional variations of specific sign
+- [x] Storing multiple videos for a single sign to share with students who want to teach their ML with many media of same word
 - [ ] Individual accounts
+- [ ] Font size adjustment
+- [ ] Add categories to signs
+- [ ] Feedback from backend for user's actions (error, success, failure)
+- [ ] Signs frequency of use and reliability of the source (did deaf people actually use this sign, or did hearing people created and misused it?)
+
+### Future
 - [ ] Adding, drafting, editing and deleting items as user
 - [ ] Adding, commenting, editing and deleting items as moderator
 - [ ] User statistics and ranks
-- [ ] Font size adjustment
 - [ ] Notifications and following other users
 - [ ] Saving signs to your collections
-- [ ] Feedback from backend for user's actions (error, success, failure)
-- [ ] Signs frequency of use and reliability of the source (did deaf people actually use this sign, or did hearing people created and misused it?)
-- [ ] Creating map showing trends and regional variations of specific sign
 - [ ] User accounts with moderation and voting on new signs and editing old ones
-
-### Future
-- [ ] Add categories to signs
 - [ ] Keyboard support
 - [ ] Downloading json of a word or/and signs
 - [ ] Screen reader compatibility (HTML classes, Arial labels, and focus)
@@ -92,7 +90,6 @@ For more info look into wiki.
 - [ ] Displaying a Three.js motion model moving based on generated landmarks
 - [ ] Recognizing a sign from a webcam or video
 - [ ] Adding HamNoSys sign transcript
-- [ ] Storing multiple videos for a single sign to share with students who want to teach their ML with many media of same word
 
 ## <a id="about-me"></a>About me
 I am deaf born in hearing family. I’ve been learning PJM (Polish Sign Language) for years, and I’ve been missing a good sign dictionary.

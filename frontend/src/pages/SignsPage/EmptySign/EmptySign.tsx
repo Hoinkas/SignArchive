@@ -8,12 +8,12 @@ function EmptySign({ openForm }: Props): React.JSX.Element {
     const isLogged = true;
 
     const openAction = () => {
-        isLogged ? (openForm())
+        return isLogged ? (openForm())
         : window.open('https://tally.so/r/RGJYZJ', '_blank', 'noopener,noreferrer');
     };
     
   return (
-    <div className="emptySignContainer" onClick={() => openAction()}>
+    <div className="addItemBox emptySignContainer" onClick={() => openAction()}>
         +
     </div>
   )

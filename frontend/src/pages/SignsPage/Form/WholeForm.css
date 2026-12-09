@@ -1,11 +1,11 @@
-.wholeFormContainer{
+.wholeFormContainer {
     position: absolute;
     top: 0;
     bottom: 0;
     left: 0;
     right: 0;
     margin: auto;
-    z-index: 999;
+    z-index: 9999;
 
     width: 40vw;
     max-width: 800px;
@@ -40,7 +40,6 @@
     flex: 1 1 auto;
     min-height: 0;
     box-sizing: border-box;
-    padding: var(--space-4) var(--space-6);
     overflow-y: auto;
 }
 
@@ -53,22 +52,25 @@ form {
 
 label {
     display: flex;
-    gap: var(--space-3);
+    gap: var(--space-2);
     align-items: center;
+    padding: 0 var(--space-2);
+    border-bottom: var(--line-border);
+
+    white-space: nowrap;
+    min-height: 40px;
 }
 
-input {
-    border: var(--line-border);
+.wholeFormContainer input {
+    border-left: var(--line-border);
 }
 
 .formItems {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
 }
 
 .formButtons {
     display: flex;
-    gap: var(--space-2);
     justify-content: end;
 }

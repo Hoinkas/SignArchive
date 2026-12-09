@@ -54,10 +54,10 @@ function initSchema(db: Database.Database): void {
     CREATE TABLE IF NOT EXISTS media (
       id            TEXT PRIMARY KEY NOT NULL,
       signId        TEXT NOT NULL REFERENCES sign(id) ON DELETE CASCADE,
-      videoUrl      TEXT NOT NULL,
-      thumbnailUrl  TEXT NOT NULL,
       signingPerson TEXT NOT NULL,
       source        TEXT NOT NULL,
+      videoUrl      TEXT,
+      thumbnailUrl  TEXT,
       description   TEXT
     );
 

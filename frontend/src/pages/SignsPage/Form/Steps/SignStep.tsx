@@ -1,6 +1,6 @@
 import { useMemo, useReducer, useState } from "react"
 import "../WholeForm.css"
-import { emptySign, type ISign } from "@src/models/sign.model"
+import { emptySign, type ISign, type ISignAttached } from "@src/models/sign.model"
 import { padUniqueSignNumber } from "@src/utils/padUniqueNumber"
 import { getFormChanges } from "@src/utils/getFormChanges"
 import { signApi } from "@src/services/sign.api"
@@ -23,9 +23,9 @@ function reducer(state: FormState, action: Action): FormState {
 
 interface Props {
     signId?: string;
-    initialSign?: ISign;
+    initialSign?: ISignAttached;
     changeStep: (move: "next" | "previous") => void;
-    addSign: (newSign: ISign) => void;
+    addSign: (newSign: ISignAttached) => void;
     saveSign: (updatedValues: Partial<ISign>) => void;
 }
 
@@ -42,8 +42,6 @@ function SignStep(props: Props): React.JSX.Element {
     function saveChanges() {
         setSaving(true)
 
-        console.log(signId)
-
         if (!signId) {
             signApi.create(sign)
                 .then(data => addSign(data))
@@ -52,9 +50,8 @@ function SignStep(props: Props): React.JSX.Element {
         } else {
             const changes = getFormChanges(initialSign, sign);
 
-            console.log('signId', signId)
             signApi.update(signId, changes)
-                .then(_ => saveSign({...sign, ...changes}))
+                .then(() => saveSign({...sign, ...changes}))
                 .catch(err => console.error(err))
                 .finally(() => setSaving(false))
         }

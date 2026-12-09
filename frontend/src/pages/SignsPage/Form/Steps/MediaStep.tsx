@@ -1,16 +1,16 @@
-import { useState, type Dispatch, type SetStateAction } from "react"
+import { useState } from "react"
 import "../WholeForm.css"
-import type { IMedia } from "@src/models/media.model"
+import { emptyMedia, type IMediaAttached } from "@src/models/media.model"
 import MediaStepItem from "./MediaStepItem"
 
 interface Props {
-    media: IMedia[]
-    setMedia: Dispatch<SetStateAction<IMedia[]>>
+    media: IMediaAttached[]
+    addMedia(newMedia: IMediaAttached): void
     changeStep(move: "next" | "previous"): void
 }
 
-function MediaStep({ media, setMedia, changeStep }: Props): React.JSX.Element {
-    const [videoFile, setVideoFile] = useState<File | undefined>(undefined)
+function MediaStep({ media, addMedia, changeStep }: Props): React.JSX.Element {
+    const [createNewMedia, setCreateNewMedia] = useState<boolean>(false)
 
     function moveToPreviousStep() {
         changeStep('previous')
@@ -23,12 +23,11 @@ function MediaStep({ media, setMedia, changeStep }: Props): React.JSX.Element {
     return (
         <form method="post">
             <div className="formItems">
-                <div style={{height: '80px', width: '100%', background: 'black'}}>Add media</div>
-                {media.map(m => <MediaStepItem media={m} setMedia={function (value: SetStateAction<IMedia[]>): void {
-                    throw new Error("Function not implemented.")
-                } } closeForm={function (): void {
-                    throw new Error("Function not implemented.")
-                } }/>)}
+                {createNewMedia
+                    ? <div className="addItemBox" style={{height: '120px'}} onClick={() => setCreateNewMedia(true)}>+</div>
+                    : <MediaStepItem initialMedia={emptyMedia} addMedia={addMedia}/>
+                }
+                {media.map(m => <MediaStepItem mediaId={m.id} initialMedia={m} addMedia={addMedia}/>)}
             </div>
             <div className="formButtons">
                 <button type="button" className="secondary" onClick={moveToPreviousStep}>Cofnij się</button>

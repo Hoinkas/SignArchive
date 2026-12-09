@@ -87,12 +87,10 @@ export function createSign(data: ISign): ISignAttached {
 
 // UPDATE
 export function updateSign(signId: string, data: Partial<ISign>): void {
-  console.log(signId, data)
   buildUpdateQuery('sign', signId, data as Record<string, unknown>)
 }
 
 // DELETE
 export function deleteSign(signId: string): void {
-  console.log(signId)
   getDb().prepare('DELETE FROM sign WHERE id = ?').run(signId)
 }
