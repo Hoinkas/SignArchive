@@ -5,8 +5,7 @@ import { signController } from '../controllers/sign.controller'
 export const signRouter = Router()
 signRouter.route('/').get(asyncHandler(signController.list))
 signRouter.route('/').post(asyncHandler(signController.create))
-signRouter
-  .route('/:signId')
+signRouter.route('/:signId')
   .get(asyncHandler(signController.details))
   .patch(asyncHandler(signController.update))
   .delete(asyncHandler(signController.delete))

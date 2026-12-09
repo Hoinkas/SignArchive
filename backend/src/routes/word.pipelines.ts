@@ -4,6 +4,5 @@ import { wordController } from '../controllers/word.controller'
 
 export const wordRouter = Router({ mergeParams: true })
 
-wordRouter
-  .route('/')
+wordRouter.route('/')
   .get(asyncHandler(wordController.list))

@@ -1,6 +1,7 @@
 import { useReducer, useRef, useState } from "react"
 import "../WholeForm.css"
 import { emptyMedia, type IMedia, type IMediaAttached, type IMediaToDB } from "@src/models/media.model"
+import { mediaApi } from "@src/services/media.api";
 
 type FormState = IMediaToDB;
 type Action =
@@ -14,6 +15,7 @@ type Action =
 function reducer(state: FormState, action: Action): FormState {
   switch (action.type) {
     case "changeVideoFile":
+        console.log(action.value)
       return {...state, videoFile: action.value};
     case "changeThumbnailFile":
       return {...state, thumbnailFile: action.value};
@@ -22,7 +24,7 @@ function reducer(state: FormState, action: Action): FormState {
     case "changeSigningPerson":
       return {...state, signingPerson: action.value};
     case "changeVideoSource":
-      return {...state, signingPerson: action.value};
+      return {...state, videoSource: action.value};
     case "reset":
       return action.value;
     default:
@@ -40,7 +42,8 @@ function MediaStepItem(props: Props): React.JSX.Element {
     const { mediaId, initialMedia = emptyMedia, addMedia } = props;
     const [media, dispatch] = useReducer(reducer, initialMedia);
     const [saving, setSaving] = useState<boolean>(false)
-    const inputRef = useRef<HTMLInputElement>(null)
+    const inputVideoRef = useRef<HTMLInputElement>(null)
+    const inputMediaRef = useRef<HTMLInputElement>(null)
 
     function resetInputs() {
         dispatch({ type: "reset", value: initialMedia });
@@ -53,7 +56,10 @@ function MediaStepItem(props: Props): React.JSX.Element {
             mediaApi.create(media)
                 .then(data => addMedia(data))
                 .catch(err => console.error(err))
-                .finally(() => setSaving(false))
+                .finally(() => {
+                    resetInputs()
+                    setSaving(false)
+                })
         }
         // else {
         //     const changes = getFormChanges(initialSign, sign);
@@ -81,16 +87,16 @@ function MediaStepItem(props: Props): React.JSX.Element {
                     <button
                         type="button"
                         className={`fileInput`}
-                        onClick={() => inputRef.current?.click()}
+                        onClick={() => inputVideoRef.current?.click()}
                     >
                         <span style={{ color: hasVideoFile ? 'inherit' : 'var(--text-muted)' }}>
                             {media.videoFile?.name ?? 'Wybierz plik wideo'}
                         </span>
                     </button>
                     <input
-                        ref={inputRef}
+                        ref={inputVideoRef}
                         type="file"
-                        accept="video/*,image/*"
+                        accept="video/*"
                         style={{ display: 'none' }}
                         onChange={(event) => dispatch({ type: "changeVideoFile", value: event.target.files?.[0] })}
                     />
@@ -100,16 +106,16 @@ function MediaStepItem(props: Props): React.JSX.Element {
                     <button
                         type="button"
                         className={`fileInput`}
-                        onClick={() => inputRef.current?.click()}
+                        onClick={() => inputMediaRef.current?.click()}
                     >
                         <span style={{ color: hasThumbnailFile ? 'inherit' : 'var(--text-muted)' }}>
                             {media.thumbnailFile?.name ?? 'Wybierz plik miniatury'}
                         </span>
                     </button>
                     <input
-                        ref={inputRef}
+                        ref={inputMediaRef}
                         type="file"
-                        accept="video/*,image/*"
+                        accept="image/*"
                         style={{ display: 'none' }}
                         onChange={(event) => dispatch({ type: "changeThumbnailFile", value: event.target.files?.[0] })}
                     />
@@ -137,8 +143,9 @@ function MediaStepItem(props: Props): React.JSX.Element {
                 </label>
             </div>
             <div className="formButtons">
+                <button type="button" className="secondary" onClick={resetInputs}>Usuń</button>
                 <button type="button" className="secondary" onClick={resetInputs}>Zresetuj</button>
-                <button type="button" className="secondary">Zapisz</button>
+                <button type="button" className="secondary" onClick={saveChanges}>Zapisz</button>
             </div>
         </form>
     )

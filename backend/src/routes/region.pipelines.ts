@@ -4,6 +4,5 @@ import { regionController } from '../controllers/region.controller'
 
 export const regionRouter = Router({ mergeParams: true })
 
-regionRouter
-  .route('/')
+regionRouter.route('/')
   .get(asyncHandler(regionController.list))

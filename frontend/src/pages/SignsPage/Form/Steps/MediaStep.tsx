@@ -21,7 +21,7 @@ function MediaStep({ media, addMedia, changeStep }: Props): React.JSX.Element {
     }
 
     return (
-        <form method="post">
+        <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%'}}>
             <div className="formItems">
                 {createNewMedia
                     ? <div className="addItemBox" style={{height: '120px'}} onClick={() => setCreateNewMedia(true)}>+</div>
@@ -33,7 +33,7 @@ function MediaStep({ media, addMedia, changeStep }: Props): React.JSX.Element {
                 <button type="button" className="secondary" onClick={moveToPreviousStep}>Cofnij się</button>
                 <button type="button" className="secondary" onClick={moveToNextStep}>Przejdź dalej</button>
             </div>
-        </form>
+        </div>
     )
 }
 
